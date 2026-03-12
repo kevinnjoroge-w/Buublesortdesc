@@ -65,7 +65,7 @@ void step_by_step_trace() {
     int n = 7;
     long c = 0, s = 0;
     
-    printf("\n--- Step by step trace (Ascending) ---\n");
+    printf("\n--- Step by step trace (Descending) ---\n");
     printf("Initial array: ");
     print_arr(arr, n);
     printf("\n\n");
@@ -78,7 +78,7 @@ void step_by_step_trace() {
             c++;
             printf("  Compare %d and %d -> ", arr[j], arr[j+1]);
             
-            if (arr[j] > arr[j + 1]) {
+            if (arr[j] < arr[j + 1]) {
                 int temp = arr[j];
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
@@ -130,7 +130,7 @@ void run_experiments() {
     int num_tests = 10; 
     long comp=0, swaps=0;
     
-    printf("\n--- Experiments (Ascending Order) ---\n");
+    printf("\n--- Experiments (Descending Order) ---\n");
     printf("Size \t Time(s) \t Comparisons \t Swaps\n");
     printf("---------------------------------------------------\n");
     
@@ -145,7 +145,7 @@ void run_experiments() {
         }
         
         clock_t start = clock();
-        bubble_sort(data, n, 1, &comp, &swaps);
+        bubble_sort(data, n, 0, &comp, &swaps); // 0 for descending
         clock_t end = clock();
         
         double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
@@ -161,9 +161,9 @@ void run_experiments() {
 void print_complexities() {
     printf("=== Bubble Sort Complexities ===\n");
     printf("Time Complexity:\n");
-    printf(" - Best case:  O(n) (When list is already sorted, flag stops it)\n");
+    printf(" - Best case:  O(n) (When list is already sorted descending, flag stops it)\n");
     printf(" - Average:    O(n^2)\n");
-    printf(" - Worst case: O(n^2) (When list is in reverse order)\n\n");
+    printf(" - Worst case: O(n^2) (When list is in ascending order instead of descending)\n\n");
     printf("Space Complexity:\n");
     printf(" - O(1) mostly since we just use variables like temp, i, j\n");
     printf("================================\n\n");
