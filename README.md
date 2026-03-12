@@ -1,114 +1,64 @@
-# Bubble Sort in C
+# Bubble Sort Assignment
 
-**Name:** [Your Full Name]  
+**Name:** [Your Name]  
 **Registration Number:** [Your Reg Number]
 
----
-
 ## Description
+This is my C program for the Bubble Sort algorithim. I didn't use any built in sort methods, I just built it from scratch using two loops. It can sort in both ascending and descending order based on a flag variable.
+Also it tracks things like how many comparisons and swaps the code does.
 
-This project implements **Bubble Sort** in C without using any built-in sorting functions.  
-The program supports both **ascending** and **descending** order, tracks the total number of **comparisons** and **swaps**, and includes a **step-by-step trace** on a small example list.
+## How it works (My words)
+Bubble sort is basically just checking two items next to each other in an array. If the left one is bigger than the right one, you swap them. You keep doing this from start to end, and by the end of the looping, the biggest number "bubbles" up to the end of the array. Then you repeat until you don't do any more swaps. I added a `flag` variable so that if a pass happens and 0 swaps are made, the loops just `break` early to save time.
 
----
-
-## How Bubble Sort Works
-
-Bubble sort works by repeatedly stepping through the list and comparing **adjacent pairs** of elements. If a pair is out of order it swaps them. After each full pass, the largest (or smallest, in descending mode) unsorted element has "bubbled up" to its correct position at the end of the unsorted portion.
-
-An **early-exit optimisation** is included: if a complete pass produces no swaps, the list is already sorted and the algorithm stops immediately.
-
-### Step-by-step on `[64, 34, 25, 12, 22, 11, 90]` (ascending)
-
-```text
-Initial : [64, 34, 25, 12, 22, 11, 90]
+### Trace / Step by step 
+I traced `[64, 34, 25, 12, 22, 11, 90]`:
 
 Pass 1:
-  Compare index 0 & 1: SWAP  64 <-> 34  -> [34, 64, 25, 12, 22, 11, 90]
-  Compare index 1 & 2: SWAP  64 <-> 25  -> [34, 25, 64, 12, 22, 11, 90]
-  Compare index 2 & 3: SWAP  64 <-> 12  -> [34, 25, 12, 64, 22, 11, 90]
-  Compare index 3 & 4: SWAP  64 <-> 22  -> [34, 25, 12, 22, 64, 11, 90]
-  Compare index 4 & 5: SWAP  64 <-> 11  -> [34, 25, 12, 22, 11, 64, 90]
-  Compare index 5 & 6: keep  64, 90  -> [34, 25, 12, 22, 11, 64, 90]
-  End of pass 1: [34, 25, 12, 22, 11, 64, 90]
+- 64 and 34 -> SWAPPED [34, 64, 25...]
+- 64 and 25 -> SWAPPED [34, 25, 64...]
+- 64 and 12 -> SWAPPED [34, 25, 12, 64...]
+(It basically pushes 64 all the way down until it hits 90, which is larger, so 90 stays at the end).
 
-... (passes 2-5 condense array further)
+Eventually on Pass 6:
+- Compare 11 and 12 -> no swap 
+Array is sorted early stop.
+Final: `[11, 12, 22, 25, 34, 64, 90]`
+Total comparisons: 21, Total swaps: 14
 
-Pass 6:
-  Compare index 0 & 1: keep  11, 12  -> [11, 12, 22, 25, 34, 64, 90]
-  End of pass 6: [11, 12, 22, 25, 34, 64, 90]
-  (No swaps this pass - list is sorted, stopping early)
+## Complexity
+- **Best case time:** O(n) - This happens if the list is already sorted. The flag variable sees 0 swaps on the very first pass and breaks the loop early.
+- **Average case time:** O(n^2) - Average messy data.
+- **Worst case time:** O(n^2) - This is for when the list is backwards (Descending but we want Ascending), so it has to do maximum possible swaps.
 
-Final sorted list : [11, 12, 22, 25, 34, 64, 90]
-Total comparisons : 21
-Total swaps       : 14
+**Space Complexity:** O(1)
+Because I just used a couple variables like `temp`, `i`, `j`, and `flag`. I didn't need to make any new arrays, I just swap them in place.
+
+## Experiment Results (Benchmark)
+
+Here is my test on different sizes of arrays using completely random numbers:
+
+| Data Size  | Time Taken (s) | Comparisons  | Swaps       |
+|------------|----------------|--------------|-------------|
+| 1          | 0.000015       | 0            | 0           |
+| 2          | 0.000003       | 1            | 0           |
+| 5          | 0.000005       | 9            | 4           |
+| 10         | 0.000005       | 44           | 21          |
+| 250        | 0.000346       | 30972        | 15510       |
+| 999        | 0.005954       | 497798       | 246624      |
+| 9999       | 0.553096       | 49966665     | 24973097    |
+| 89786      | 43.329489      | 4030572475   | 2015812736  |
+
+Note: As you can see by 89k elements it takes my PC almost a whole minute. Since Bubble sort is O(n^2), the time grows quadratically. 
+For the really big assignment numbers (789,300 and 1,780,000), running them would actually crash or freeze my computer for hours. So I calculated an estimate based on the math formula `Time2 = Time1 * (Size2 / Size1)^2`.
+
+- **Estimate for 789,300:** ~3300 seconds (almost an hour!)
+- **Estimate for 1,780,000:** ~17000 seconds (almost 5 hours!)
+
+## How to run my code
 ```
-
----
-
-## Complexity Analysis
-
-### Time Complexity
-
-| Case        | Complexity | Reasoning |
-|-------------|-----------|-----------|
-| **Best**    | O(n)      | List already sorted. First pass finds 0 swaps → exits after n−1 comparisons. |
-| **Average** | O(n²)     | Random data. On average ≈ n²/4 comparisons and n²/4 swaps. |
-| **Worst**   | O(n²)     | Reverse-sorted list. Every pass performs the maximum swaps: (n−1)+(n−2)+…+1 = n(n−1)/2. |
-
-### Space Complexity
-
-**O(1)** – Bubble sort is **in-place**. Swapping is done by simply reassigning memory limits; no extra arrays are created. Only a constant amount of auxiliary memory (loop counters, temporal variables) is used regardless of n.
-
----
-
-## Experiment Results
-
-### Actual Benchmark (random integers, ascending order, C compiler `gcc -O3`)
-
-| List Size   | Time (s)    | Comparisons     | Swaps          |
-|-------------|-------------|-----------------|----------------|
-| 1           | 0.000001    | 0               | 0              |
-| 2           | 0.000000    | 1               | 0              |
-| 3           | 0.000000    | 3               | 3              |
-| 4           | 0.000000    | 6               | 4              |
-| 5           | 0.000001    | 10              | 6              |
-| 10          | 0.000001    | 42              | 17             |
-| 250         | 0.000595    | 30,800          | 14,856         |
-| 999         | 0.010946    | 498,311         | 250,795        |
-| 9,999       | 0.545588    | 49,970,466      | 25,176,800     |
-| 89,786      | 33.091437   | 4,030,703,127   | 2,019,875,550  |
-
-> **Note on largest sizes:** Because bubble sort is O(n²), sizes 789,300 and 1,780,000 are extrapolated below using the measured time for n = 89,786 as a baseline (t ∝ n²). Running them to completion would take hours on commodity hardware.
-
-| List Size   | Extrapolated Time  | Est. Comparisons     | Est. Swaps         |
-|-------------|--------------------|----------------------|--------------------|
-| 789,300     | ~2,556 s (~42 min) | ~3.11 × 10¹¹         | ~1.56 × 10¹¹       |
-| 1,780,000   | ~13,010 s (~3.6 h) | ~1.58 × 10¹²         | ~7.92 × 10¹¹       |
-
-**Extrapolation formula:** t₂ = t₁ × (n₂/n₁)²
-
-### Discussion
-
-1. **Small vs Large Data** The performance drop-off is immense: 10 items take a microsecond, while ~90k items take 33 full seconds in an optimized C executable.
-2. **Comparisons vs. Swaps:** For random datasets, roughly half of all comparisons result in a swap, consistent with average-case O(n²)/4 swaps and comparisons. Best case is practically instantaneous for naturally sorted permutations.
-3. **C Performance:** C is significantly faster than Python (0.54s vs 24s for n = 9999), but language speed cannot compensate for Bubble Sort's fundamentally flawed O(n²) scaling on very large sizes like 1.78M items.
-
----
-
-## Compiling and Running
-
-```bash
-gcc -O3 bubble_sort.c -o bubble_sort
+gcc bubble_sort.c -o bubble_sort
 ./bubble_sort
 ```
 
-The program will:
-1. Print the complexity analysis.
-2. Sort a hardcoded user list in **descending** order and display comparisons & swaps.
-3. Show the step-by-step trace on a small example list.
-4. Run the benchmark on sizes 1 to 89,786 (+ extrapolate beyond).
-
 ---
-
 *i am doing bubble sort in descending order/*
